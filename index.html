@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAM 1 Paciran - Aplikasi Pendaftaran</title>
+    <link rel="icon" href="data:,">
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Plugins -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- MAIN APP -->
+    <div id="main-app">
+        <div class="app-container">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <div class="logo">
+                        <!-- Using FontAwesome icon as placeholder logo, can be replaced with img -->
+                        <div class="logo-icon">
+                            <img src="logo_sekolah.png" alt="Logo" style="width: 100px; height: auto;">
+                        </div>
+                        <div class="logo-text">
+                            <h3>MAM 1 Paciran</h3>
+                            <p>Aplikasi Pendaftaran</p>
+                        </div>
+                    </div>
+                </div>
+
+                <nav class="sidebar-menu">
+                    <ul>
+                        <li class="active" data-target="dashboard">
+                            <a href="#"><i class="fa-solid fa-grid-2"></i> <span>Dashboard</span></a>
+                        </li>
+                        <li data-target="add-student">
+                            <a href="#"><i class="fa-solid fa-user-plus"></i> <span>Tambah Siswa</span></a>
+                        </li>
+                        <li data-target="student-list">
+                            <a href="#"><i class="fa-solid fa-users"></i> <span>Data Siswa</span></a>
+                        </li>
+                        <li data-target="student-detail">
+                            <a href="#"><i class="fa-solid fa-id-card"></i> <span>Detail Siswa</span></a>
+                        </li>
+                        <li class="menu-divider"></li>
+                        <li data-target="settings">
+                            <a href="#"><i class="fa-solid fa-gear"></i> <span>Pengaturan</span></a>
+                        </li>
+                        <li data-target="about">
+                            <a href="#"><i class="fa-solid fa-circle-info"></i> <span>Tentang</span></a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <div class="sidebar-footer">
+                    <div class="user-info">
+                        <div class="avatar">
+                            <i class="fa-solid fa-user-tie"></i>
+                        </div>
+                        <div>
+                            <h4 id="sidebar-user-role">Admin</h4>
+                            <p>Petugas Pendaftaran</p>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <!-- Topbar -->
+                <header class="topbar">
+                    <div class="toggle-sidebar">
+                        <i class="fa-solid fa-bars"></i>
+                    </div>
+                    <div class="page-title">
+                        <h2 id="page-header">Dashboard</h2>
+                    </div>
+                    <div class="topbar-actions">
+                        <div class="datetime">
+                            <span id="current-time">00:00:00</span>
+                            <span id="current-date">Senin, 1 Januari 2024</span>
+                        </div>
+                        <button id="theme-toggle" class="icon-btn" title="Toggle Dark Mode">
+                            <i class="fa-regular fa-moon"></i>
+                        </button>
+                    </div>
+                </header>
+
+                <!-- Content Pages -->
+                <div id="content-area">
+
+                    <!-- 1. Dashboard View -->
+                    <section id="dashboard" class="content-section active">
+                        <div class="welcome-banner">
+                            <div class="banner-text">
+                                <h1>Selamat Datang!</h1>
+                                <p>Di Aplikasi Pendaftaran Siswa MAM 1 Paciran.</p>
+                            </div>
+                        </div>
+
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="icon-box blue"><i class="fa-solid fa-users"></i></div>
+                                <div class="stat-info">
+                                    <p>Total Siswa</p>
+                                    <h3 id="total-students">0</h3>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="icon-box purple"><i class="fa-solid fa-graduation-cap"></i></div>
+                                <div class="stat-info">
+                                    <p>Jurusan</p>
+                                    <h3 id="total-majors">0</h3>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="icon-box orange"><i class="fa-solid fa-school"></i></div>
+                                <div class="stat-info">
+                                    <p>Kelas</p>
+                                    <h3 id="total-classes">0</h3>
+                                </div>
+                            </div>
+                            <div class="stat-card highlight">
+                                <div class="icon-box green"><i class="fa-solid fa-wallet"></i></div>
+                                <div class="stat-info">
+                                    <p>Total Pemasukan</p>
+                                    <h3 id="total-fees">Rp 0</h3>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-grid">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3><i class="fa-solid fa-chart-pie"></i> Distribusi Kelas</h3>
+                                </div>
+                                <div class="card-body" id="class-distribution">
+                                    <p class="empty-state">Belum ada data kelas.</p>
+                                </div>
+                            </div>
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3><i class="fa-solid fa-layer-group"></i> Distribusi Jurusan</h3>
+                                </div>
+                                <div class="card-body" id="major-distribution">
+                                    <p class="empty-state">Belum ada data jurusan.</p>
+                                </div>
+                            </div>
+                            <div class="card actions-card">
+                                <div class="card-header">
+                                    <h3><i class="fa-solid fa-bolt"></i> Aksi Cepat</h3>
+                                </div>
+                                <div class="card-body action-buttons">
+                                    <button class="btn btn-primary btn-block" onclick="navigateTo('add-student')">
+                                        <div class="btn-icon"><i class="fa-solid fa-user-plus"></i></div>
+                                        <div class="btn-text">
+                                            <span>Tambah Siswa</span>
+                                            <small>Input data siswa baru</small>
+                                        </div>
+                                    </button>
+                                    <button class="btn btn-outline btn-block" onclick="navigateTo('student-list')">
+                                        <div class="btn-icon"><i class="fa-solid fa-search"></i></div>
+                                        <div class="btn-text">
+                                            <span>Cari Data</span>
+                                            <small>Lihat & kelola data siswa</small>
+                                        </div>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- 2. Add Student View -->
+                    <section id="add-student" class="content-section">
+                        <div class="card form-card">
+                            <div class="card-header">
+                                <h3>Input Data Siswa</h3>
+                                <p>Silahkan isi formulir pendaftaran di bawah ini dengan lengkap dan benar.</p>
+                            </div>
+                            <div class="card-body">
+                                <form id="student-form">
+                                    <input type="hidden" id="student-id">
+                                    <div class="form-grid">
+                                        <div class="form-group">
+                                            <label for="nama">Nama Lengkap</label>
+                                            <input type="text" id="nama" placeholder="Masukkan nama lengkap" required>
+                                        </div>
+
+                                        <div class="form-group-row">
+                                            <div class="form-group">
+                                                <label for="tempat_lahir">Tempat Lahir</label>
+                                                <input type="text" id="tempat_lahir" placeholder="Kota lahir" required>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="tanggal_lahir">Tanggal Lahir</label>
+                                                <input type="text" id="tanggal_lahir" placeholder="Pilih tanggal"
+                                                    required>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label>Umur (Otomatis)</label>
+                                            <input type="text" id="umur" class="readonly-input" readonly
+                                                placeholder="Terisi otomatis">
+                                        </div>
+
+                                        <div class="form-group-row">
+                                            <div class="form-group">
+                                                <label for="kelas">Kelas</label>
+                                                <select id="kelas" required>
+                                                    <option value="">Pilih Kelas</option>
+                                                    <option value="X">X (Sepuluh)</option>
+                                                    <option value="XI">XI (Sebelas)</option>
+                                                    <option value="XII">XII (Dua Belas)</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="jurusan">Jurusan</label>
+                                                <select id="jurusan" required>
+                                                    <option value="">Pilih Jurusan</option>
+                                                    <option value="MIPA">MIPA</option>
+                                                    <option value="IPS">IPS</option>
+                                                    <option value="BAHASA">BAHASA</option>
+                                                    <option value="AGAMA">AGAMA</option>
+                                                </select>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="alamat">Alamat Lengkap</label>
+                                            <textarea id="alamat" rows="3"
+                                                placeholder="Jalan, RT/RW, Desa, Kecamatan..." required></textarea>
+                                        </div>
+
+                                        <hr
+                                            style="margin: 2rem 0; border: 0; border-top: 1px dashed var(--border-color);">
+
+                                        <div class="payment-section">
+                                            <h4 style="margin-bottom: 1rem; color: var(--primary-color);"><i
+                                                    class="fa-solid fa-wallet"></i> Informasi Pembayaran</h4>
+
+                                            <div class="form-group-row">
+                                                <div class="form-group">
+                                                    <label for="biaya_daftar">Biaya Pendaftaran</label>
+                                                    <input type="text" id="biaya_daftar" value="Rp 150.000" required>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label for="uang_diterima">Uang Diterima</label>
+                                                    <input type="text" id="uang_diterima" placeholder="Rp 0" required>
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group" style="margin-top: 1rem;">
+                                                <div id="payment-status"
+                                                    style="padding: 1rem; background: var(--input-bg); border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+                                                    <div
+                                                        style="display: flex; justify-content: space-between; align-items: center;">
+                                                        <span style="font-weight: 500;">Status:</span>
+                                                        <span id="status-text" style="font-weight: 700;">-</span>
+                                                    </div>
+                                                    <div id="balance-container"
+                                                        style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.5rem; display: none;">
+                                                        <span id="balance-label">Kekurangan:</span>
+                                                        <span id="balance-amount"
+                                                            style="font-weight: 700; color: #ef476f;">Rp 0</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-actions">
+                                        <button type="button" class="btn btn-secondary" onclick="resetForm()">
+                                            <i class="fa-solid fa-rotate-left"></i> Reset
+                                        </button>
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="fa-solid fa-save"></i> Simpan Data
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- 3. Student List View -->
+                    <section id="student-list" class="content-section">
+                        <div class="card">
+                            <div class="card-header flex-between">
+                                <div>
+                                    <h3>Data Siswa Terdaftar</h3>
+                                    <p>Kelola data siswa yang sudah masuk ke sistem.</p>
+                                </div>
+                                <div class="search-box">
+                                    <i class="fa-solid fa-search"></i>
+                                    <input type="text" id="search-input"
+                                        placeholder="Cari nama, kelas, atau jurusan...">
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table" id="students-table">
+                                        <thead>
+                                            <tr>
+                                                <th>#</th>
+                                                <th>Nama Siswa</th>
+                                                <th>TTL / Umur</th>
+                                                <th>Kelas / Jurusan</th>
+                                                <th>Alamat</th>
+                                                <th>Status Pembayaran</th>
+                                                <th>Aksi</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <!-- Data populated by JS -->
+                                            <tr>
+                                                <td colspan="6" class="text-center">Memuat data...</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="pagination" id="pagination-controls">
+                                    <!-- Pagination handled by JS if needed, simplified for now -->
+                                    <span id="showing-info">Menampilkan semua data</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- 4. Search Student View (Removed/Replaced) -->
+
+                    <!-- 5. Settings View -->
+                    <section id="settings" class="content-section">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Pengaturan Aplikasi</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <h4>Tampilan Gelap (Dark Mode)</h4>
+                                        <p>Aktifkan mode gelap untuk kenyamanan mata.</p>
+                                    </div>
+                                    <label class="switch">
+                                        <input type="checkbox" id="setting-dark-mode">
+                                        <span class="slider round"></span>
+                                    </label>
+                                </div>
+                                <hr>
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <h4>Bersihkan Data</h4>
+                                        <p>Hapus seluruh data siswa dari memori browser (Reset Factory).</p>
+                                    </div>
+                                    <button class="btn btn-danger" onclick="clearAllData()">
+                                        <i class="fa-solid fa-trash"></i> Hapus Semua Data
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- 7. Student Detail View (Original) -->
+                    <section id="student-detail" class="content-section">
+                        <div class="card">
+                            <div class="card-header flex-between">
+                                <h3><i class="fa-solid fa-id-card"></i> Detail Data Siswa</h3>
+                                <button class="btn btn-secondary btn-sm" onclick="navigateTo('student-list')">
+                                    <i class="fa-solid fa-arrow-left"></i> Kembali
+                                </button>
+                            </div>
+                            <div class="card-body">
+                                <div class="detail-grid"
+                                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                                    <!-- Personal Info -->
+                                    <div>
+                                        <h4
+                                            style="color: var(--primary-color); margin-bottom: 1rem; border-bottom: 2px solid var(--border-color); padding-bottom: 0.5rem;">
+                                            Data Pribadi</h4>
+                                        <table class="table detail-table" style="border: none;">
+                                            <tr>
+                                                <td
+                                                    style="width: 140px; font-weight: 500; color: var(--text-secondary);">
+                                                    Nama Lengkap</td>
+                                                <td id="detail-nama" style="font-weight: 600;">-</td>
+                                            </tr>
+                                            <tr>
+                                                <td style="font-weight: 500; color: var(--text-secondary);">Tempat
+                                                    Lahir</td>
+                                                <td id="detail-tempat">-</td>
+                                            </tr>
+                                            <tr>
+                                                <td style="font-weight: 500; color: var(--text-secondary);">Tanggal
+                                                    Lahir</td>
+                                                <td id="detail-tanggal">-</td>
+                                            </tr>
+                                            <tr>
+                                                <td style="font-weight: 500; color: var(--text-secondary);">Umur
+                                                </td>
+                                                <td id="detail-umur">-</td>
+                                            </tr>
+                                            <tr>
+                                                <td style="font-weight: 500; color: var(--text-secondary);">Alamat
+                                                </td>
+                                                <td id="detail-alamat">-</td>
+                                            </tr>
+                                        </table>
+                                    </div>
+
+                                    <!-- Academic & Payment Info -->
+                                    <div>
+                                        <h4
+                                            style="color: var(--primary-color); margin-bottom: 1rem; border-bottom: 2px solid var(--border-color); padding-bottom: 0.5rem;">
+                                            Data Akademik & Pembayaran</h4>
+                                        <table class="table detail-table" style="border: none;">
+                                            <tr>
+                                                <td
+                                                    style="width: 140px; font-weight: 500; color: var(--text-secondary);">
+                                                    Kelas</td>
+                                                <td id="detail-kelas">-</td>
+                                            </tr>
+                                            <tr>
+                                                <td style="font-weight: 500; color: var(--text-secondary);">Jurusan
+                                                </td>
+                                                <td id="detail-jurusan">-</td>
+                                            </tr>
+                                            <tr>
+                                                <td style="font-weight: 500; color: var(--text-secondary);">Tanggal
+                                                    Daftar</td>
+                                                <td id="detail-tgl-daftar">-</td>
+                                            </tr>
+                                            <tr style="height: 20px;"></tr> <!-- Spacer -->
+                                            <tr>
+                                                <td style="font-weight: 500; color: var(--text-secondary);">Biaya
+                                                    Pendaftaran</td>
+                                                <td id="detail-biaya">-</td>
+                                            </tr>
+                                            <tr>
+                                                <td style="font-weight: 500; color: var(--text-secondary);">Uang
+                                                    Diterima</td>
+                                                <td id="detail-bayar">-</td>
+                                            </tr>
+                                            <tr>
+                                                <td style="font-weight: 500; color: var(--text-secondary);">Status
+                                                </td>
+                                                <td id="detail-status">-</td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                </div>
+
+                                <hr style="margin: 2rem 0; border: 0; border-top: 1px solid var(--border-color);">
+
+                                <div class="detail-actions"
+                                    style="display: flex; justify-content: flex-end; gap: 1rem;">
+                                    <button class="btn btn-outline" onclick="editStudentFromDetail()">
+                                        <i class="fa-solid fa-pen"></i> Edit Data
+                                    </button>
+                                    <button class="btn btn-primary" onclick="printStudentFromDetail()">
+                                        <i class="fa-solid fa-print"></i> Cetak Bukti Pendaftaran
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- 6. About View -->
+                    <section id="about" class="content-section">
+                        <div class="about-container text-center">
+                            <div class="about-logo">
+                                <img src="logo_sekolah.png" alt="Logo Sekolah"
+                                    style="width: 120px; height: auto; margin-bottom: 1rem;">
+                            </div>
+                            <h2>MAM 1 Paciran - App</h2>
+                            <p class="subtitle">Sistem Pendaftaran Siswa Baru</p>
+
+                            <div class="about-details">
+                                <div class="detail-item">
+                                    <strong>Versi Aplikasi</strong>
+                                    <span>v1.0.0</span>
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Dibuat Oleh</strong>
+                                    <span>Asril Mustabiqul Khoir</span>
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Sekolah</strong>
+                                    <span>MAM 1 Paciran</span>
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Tahun</strong>
+                                    <span>2026</span>
+                                </div>
+                            </div>
+
+                            <div class="about-footer">
+                                <p>&copy; 2026 MAM 1 Paciran. All rights reserved.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                </div>
+
+                <!-- Footer -->
+                <footer class="footer">
+                    <p>&copy; 2024 MAM 1 Paciran - Created by <strong>Asril Mustabiqul Khoir</strong></p>
+                </footer>
+            </main>
+        </div>
+
+        <!-- Scripts -->
+        <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+        <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/id.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+        <script
+            src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+    </div> <!-- End main-app -->
+
+    <script src="script.js"></script>
+</body>
+
+</html>
